@@ -1,0 +1,65 @@
+{
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Berlin",
+  "rangeStrategy": "bump",
+  "semanticCommits": "enabled",
+  "dependencyDashboard": true,
+  "prHourlyLimit": 0,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^.github/workflows/.+\\.ya?ml$/"],
+      "matchStrings": ["xdebug: xdebug-(?<currentValue>\\S+).*# renovate:keep-up-to-date"],
+      "depNameTemplate": "xdebug",
+      "packageNameTemplate": "xdebug/xdebug",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?<prerelease>\\w+)?$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^.github/workflows/.+\\.ya?ml$/"],
+      "matchStrings": ["php: '(?<currentValue>[^']+)'.*# renovate:keep-up-to-date"],
+      "depNameTemplate": "php",
+      "packageNameTemplate": "php/php-src",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.?(?<patch>\\d+)?(?<prerelease>\\w+)?$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^.github/workflows/.+\\.ya?ml$/"],
+      "matchStrings": ["node-version: '(?<currentValue>[^']+)'.*# renovate:keep-up-to-date"],
+      "depNameTemplate": "node",
+      "packageNameTemplate": "nodejs/node",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "node"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchCategories": ["node"],
+      "major": {
+        "enabled": true
+      }
+    },
+    {
+      "matchPackageNames": ["php"],
+      "extractVersion": "^php-(?<version>.*)$"
+    },
+    {
+      "matchPackageNames": ["node"],
+      "extractVersion": "^v(?<version>.*)$",
+      "commitMessageTopic": "Node.js",
+      "major": {
+        "enabled": true
+      }
+    },
+    {
+      "groupName": "vscode-debug",
+      "matchPackageNames": ["/^vscode-debug/"]
+    },
+    {
+      "matchPackageNames": ["vscode"],
+      "allowedVersions": "!/^1\\.999\\.0$/"
+    }
+  ]
+}

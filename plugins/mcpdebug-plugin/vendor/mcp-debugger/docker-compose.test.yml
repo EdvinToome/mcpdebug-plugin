@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  mcp-debugger:
+    build: . # Build from the Dockerfile in the current directory
+    mem_limit: 512m
+    cpus: "0.5"
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./:/workspace:rw
+      - ./logs:/tmp:rw
+    command: ["stdio", "--log-level", "debug", "--log-file", "/tmp/mcp-debugger.log"]

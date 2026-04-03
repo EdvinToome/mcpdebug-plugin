@@ -1,0 +1,52 @@
+{
+  "name": "@debugmcp/adapter-javascript",
+  "version": "0.20.0",
+  "description": "JavaScript/TypeScript debug adapter for MCP debugger",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "vendor/js-debug"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "postbuild": "node ./scripts/build-js-debug.js",
+    "build:ci": "tsc -b -f",
+    "build:adapter": "node ./scripts/build-js-debug.js",
+    "clean": "tsc -b --clean && rimraf vendor",
+    "clean:vendor": "rimraf vendor",
+    "test": "vitest run",
+    "test:cov": "vitest run --coverage",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@debugmcp/shared": "workspace:*",
+    "@vscode/debugprotocol": "^1.68.0"
+  },
+  "peerDependencies": {
+    "@debugmcp/shared": "0.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@vitest/coverage-v8": "^4.1.0",
+    "eslint": "^10.0.3",
+    "extract-zip": "^2.0.1",
+    "fs-extra": "^11.3.4",
+    "tar": "^6.2.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

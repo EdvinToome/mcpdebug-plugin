@@ -1,0 +1,40 @@
+{
+  "name": "mcpdebug-plugin",
+  "version": "0.1.0",
+  "description": "Repo-local plugin that manages mcp-debugger for Python, Node.js, and planned PHP runtime debugging.",
+  "author": {
+    "name": "Edvin Toome",
+    "email": "edvin.toome@gmail.com",
+    "url": "https://github.com/edvintoome"
+  },
+  "homepage": "https://github.com/edvintoome/mcpdebug-plugin",
+  "repository": "https://github.com/edvintoome/mcpdebug-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "debugger",
+    "python",
+    "nodejs",
+    "php"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MCP Debug Plugin",
+    "shortDescription": "Python-managed debugger plugin using mcp-debugger.",
+    "longDescription": "Bootstraps a local mcp-debugger install for Python and Node.js, and vendors a PHP adapter extension backed by vscode-php-debug for Xdebug-driven PHP runtime inspection.",
+    "developerName": "Edvin Toome",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Debug"
+    ],
+    "websiteURL": "https://github.com/edvintoome/mcpdebug-plugin",
+    "defaultPrompt": [
+      "Diagnose this Python bug with mcp-debugger.",
+      "Review my Node changes with runtime inspection.",
+      "Check whether this PHP flow needs Xdebug setup."
+    ],
+    "brandColor": "#0B5FFF"
+  }
+}

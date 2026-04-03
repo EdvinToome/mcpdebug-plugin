@@ -1,0 +1,31 @@
+# CODEOWNERS for mcp-debugger
+# This file defines code ownership for automatic PR review assignments
+
+# Global owners - will be requested for review on all changes
+* @debugmcp
+
+# Python-specific files
+*.py @debugmcp
+/mcp_debugger_launcher/ @debugmcp
+/examples/python/ @debugmcp
+/examples/python_simple_swap/ @debugmcp
+
+# Core server files
+/src/ @debugmcp
+
+# Documentation
+/docs/ @debugmcp
+*.md @debugmcp
+
+# CI/CD and configuration
+/.github/ @debugmcp
+Dockerfile @debugmcp
+docker-*.sh @debugmcp
+docker-*.cmd @debugmcp
+package.json @debugmcp
+tsconfig.json @debugmcp
+vitest.config.ts @debugmcp
+eslint.config.js @debugmcp
+
+# Test files
+/tests/ @debugmcp

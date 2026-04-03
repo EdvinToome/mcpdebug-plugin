@@ -1,0 +1,32 @@
+{
+  "name": "@debugmcp/adapter-php",
+  "version": "0.20.0",
+  "description": "PHP debug adapter for MCP debugger using Xdebug via vscode-php-debug",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "build:ci": "tsc -b -f",
+    "clean": "rimraf dist && rimraf tsconfig.tsbuildinfo"
+  },
+  "dependencies": {
+    "@debugmcp/shared": "workspace:*",
+    "@vscode/debugprotocol": "^1.68.0",
+    "which": "^6.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@types/which": "^3.0.4",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "@debugmcp/shared": "0.20.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

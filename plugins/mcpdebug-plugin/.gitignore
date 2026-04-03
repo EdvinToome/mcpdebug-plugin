@@ -1,0 +1,12 @@
+.runtime/
+scripts/__pycache__/
+*.pyc
+vendor/mcp-debugger/node_modules/
+vendor/mcp-debugger/dist/
+vendor/mcp-debugger/packages/*/dist/
+vendor/mcp-debugger/packages/*/*.tsbuildinfo
+vendor/mcp-debugger/packages/mcp-debugger/package/
+vendor/mcp-debugger/packages/adapter-rust/vendor/
+vendor/mcp-debugger/tsconfig.src.tsbuildinfo
+vendor/vscode-php-debug/node_modules/
+vendor/vscode-php-debug/out/
