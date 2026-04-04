@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import subprocess
+import shutil
 import venv
 
 from common import (
@@ -20,8 +21,11 @@ from common import (
 
 
 def ensure_venv() -> None:
-    if VENV_DIR.exists():
+    venv_config = VENV_DIR / "pyvenv.cfg"
+    if VENV_DIR.exists() and VENV_PYTHON.exists() and venv_config.exists():
         return
+    if VENV_DIR.exists():
+        shutil.rmtree(VENV_DIR)
     builder = venv.EnvBuilder(with_pip=True)
     builder.create(VENV_DIR)
 

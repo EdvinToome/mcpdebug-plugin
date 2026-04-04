@@ -10,14 +10,28 @@ Python-managed Codex plugin for runtime debugging through a single `mcp-debugger
 
 PHP debugging requires Xdebug to be installed and enabled for the PHP CLI runtime.
 
-## One-Time Setup
+## Install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/EdvinToome/mcpdebug-plugin/main/install.sh | bash
+```
+
+This install step:
+
+- prompts for the Codex install paths and `python3.14`
+- clones or updates the repo locally
+- symlinks the plugin into `~/plugins/mcpdebug-plugin`
+- registers it in `~/.agents/plugins/marketplace.json`
+- runs the plugin bootstrap with `python3.14`
+
+If the plugin is already registered and you only want to rebuild the runtime, run:
 
 ```bash
 cd /Users/edvintoome/Work/mcpdebug-plugin/plugins/mcpdebug-plugin
 python3.14 ./scripts/bootstrap.py
 ```
 
-This bootstrap step:
+Bootstrap:
 
 - creates a plugin-local Python 3.14 virtualenv
 - installs `debugpy` into that virtualenv
