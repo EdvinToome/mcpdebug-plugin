@@ -10,7 +10,7 @@ Python-managed Codex plugin for runtime debugging through a single `mcp-debugger
 
 PHP debugging requires Xdebug to be installed and enabled for the PHP CLI runtime.
 
-## Install
+## Install In Codex
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/EdvinToome/mcpdebug-plugin/main/install.sh | bash
@@ -23,6 +23,20 @@ This install step:
 - symlinks the plugin into `~/plugins/mcpdebug-plugin`
 - registers it in `~/.agents/plugins/marketplace.json`
 - runs the plugin bootstrap with `python3.14`
+
+## Install In Claude Code
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/EdvinToome/mcpdebug-plugin/main/install-claude.sh | bash
+```
+
+The Claude installer uses the repo’s marketplace at [marketplace.json](/Users/edvintoome/Work/mcpdebug-plugin/.claude-plugin/marketplace.json), installs `mcpdebug-plugin@edvin-toome-plugins` with `--scope user`, and then bootstraps the cached plugin copy under `~/.claude/plugins/cache/...`.
+
+Claude-specific files:
+
+- [marketplace.json](/Users/edvintoome/Work/mcpdebug-plugin/.claude-plugin/marketplace.json)
+- [plugin.json](/Users/edvintoome/Work/mcpdebug-plugin/plugins/mcpdebug-plugin/.claude-plugin/plugin.json)
+- [.claude.mcp.json](/Users/edvintoome/Work/mcpdebug-plugin/plugins/mcpdebug-plugin/.claude.mcp.json)
 
 If the plugin is already registered and you only want to rebuild the runtime, run:
 

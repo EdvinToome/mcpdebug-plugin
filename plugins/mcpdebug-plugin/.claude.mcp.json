@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mcp-debugger": {
+      "command": "python3.14",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/launch_mcp_debugger.py"
+      ],
+      "cwd": "${CLAUDE_PLUGIN_ROOT}"
+    }
+  }
+}

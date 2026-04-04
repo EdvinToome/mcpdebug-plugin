@@ -1,0 +1,39 @@
+{
+  "name": "edvin-toome-plugins",
+  "owner": {
+    "name": "Edvin Toome",
+    "email": "edvin.toome@gmail.com"
+  },
+  "metadata": {
+    "description": "Runtime debugging plugins for Python, Node.js, and PHP.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "mcpdebug-plugin",
+      "source": "./plugins/mcpdebug-plugin",
+      "description": "Runtime debugging with mcp-debugger for Python, Node.js, and PHP.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Edvin Toome",
+        "email": "edvin.toome@gmail.com"
+      },
+      "homepage": "https://github.com/EdvinToome/mcpdebug-plugin",
+      "repository": "https://github.com/EdvinToome/mcpdebug-plugin",
+      "license": "MIT",
+      "keywords": [
+        "debugger",
+        "mcp",
+        "python",
+        "nodejs",
+        "php"
+      ],
+      "category": "Developer Tools",
+      "tags": [
+        "debugging",
+        "runtime",
+        "mcp"
+      ]
+    }
+  ]
+}

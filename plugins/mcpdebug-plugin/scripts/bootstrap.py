@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import subprocess
 import shutil
 import venv
@@ -18,6 +19,12 @@ from common import (
     run,
     write_environment_report,
 )
+
+
+def pnpm_env() -> dict[str, str]:
+    env = dict(os.environ)
+    env["CI"] = "true"
+    return env
 
 
 def ensure_venv() -> None:
@@ -40,7 +47,8 @@ def build_php_debug_adapter() -> None:
 
 
 def build_mcp_debugger() -> None:
-    run(npm_exec_pnpm_args("install", "--ignore-scripts"), cwd=MCP_DEBUGGER_ROOT)
+    env = pnpm_env()
+    run(npm_exec_pnpm_args("install", "--ignore-scripts"), cwd=MCP_DEBUGGER_ROOT, env=env)
     package_builds = [
         "@debugmcp/shared",
         "@debugmcp/adapter-mock",
@@ -53,14 +61,15 @@ def build_mcp_debugger() -> None:
         "@debugmcp/adapter-dotnet",
     ]
     for package_name in package_builds:
-        run(npm_exec_pnpm_args("--filter", package_name, "run", "build"), cwd=MCP_DEBUGGER_ROOT)
+        run(npm_exec_pnpm_args("--filter", package_name, "run", "build"), cwd=MCP_DEBUGGER_ROOT, env=env)
     run(
         npm_exec_pnpm_args("--filter", "@debugmcp/adapter-javascript", "run", "build:adapter"),
         cwd=MCP_DEBUGGER_ROOT,
+        env=env,
     )
-    run(npm_exec_pnpm_args("exec", "tsc", "-b", "-f", "tsconfig.src.json"), cwd=MCP_DEBUGGER_ROOT)
+    run(npm_exec_pnpm_args("exec", "tsc", "-b", "-f", "tsconfig.src.json"), cwd=MCP_DEBUGGER_ROOT, env=env)
     run(["node", "scripts/copy-proxy-files.cjs"], cwd=MCP_DEBUGGER_ROOT)
-    run(npm_exec_pnpm_args("--filter", "@debugmcp/mcp-debugger", "run", "build"), cwd=MCP_DEBUGGER_ROOT)
+    run(npm_exec_pnpm_args("--filter", "@debugmcp/mcp-debugger", "run", "build"), cwd=MCP_DEBUGGER_ROOT, env=env)
 
 
 def main() -> None:

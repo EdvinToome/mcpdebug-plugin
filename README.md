@@ -9,7 +9,7 @@ Repo-local plugin that manages a pinned local copy of `mcp-debugger` and exposes
 - Uses `xdebug/vscode-php-debug` as the PHP DAP bridge.
 - Keeps setup Python-managed through `python3.14` scripts.
 
-## Install
+## Install For Codex
 
 Use the public installer:
 
@@ -40,6 +40,30 @@ If you already have the repo checked out and only want the local Codex registrat
 python3 ./scripts/install.py
 ```
 
+## Install For Claude Code
+
+This plugin now ships a Claude Code marketplace at [marketplace.json](/Users/edvintoome/Work/mcpdebug-plugin/.claude-plugin/marketplace.json) and a Claude plugin manifest at [plugin.json](/Users/edvintoome/Work/mcpdebug-plugin/plugins/mcpdebug-plugin/.claude-plugin/plugin.json).
+
+Use the public Claude installer:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/EdvinToome/mcpdebug-plugin/main/install-claude.sh | bash
+```
+
+It defaults to a global user install:
+
+- marketplace source: `EdvinToome/mcpdebug-plugin`
+- marketplace name: `edvin-toome-plugins`
+- plugin name: `mcpdebug-plugin`
+- scope: `user`
+
+That installer:
+
+- adds the marketplace to Claude Code
+- installs or updates the plugin globally for your user
+- finds Claude’s cached plugin copy
+- runs bootstrap inside the cached plugin so the bundled MCP server actually works
+
 If you only want to rebuild the local runtime, run:
 
 ```bash
@@ -69,6 +93,8 @@ Install into Codex through your home marketplace file instead:
 
 - `~/.agents/plugins/marketplace.json`
 - `~/plugins/mcpdebug-plugin`
+
+For Claude Code, the global scope is the right default here because this plugin is not project-specific. Claude’s `user` scope installs to `~/.claude/settings.json` and makes the plugin available across projects.
 
 ## PHP support
 
